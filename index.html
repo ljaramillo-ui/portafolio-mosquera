@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio de Inversiones — Andrés Mosquera · Marzo 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #132240;
+    --gold: #c9a84c;
+    --gold-light: #e4c87a;
+    --gold-pale: #f5edda;
+    --smoke: #f7f6f4;
+    --white: #ffffff;
+    --text: #1a2235;
+    --muted: #5a6880;
+    --red: #c0392b;
+    --orange: #e67e22;
+    --green: #27ae60;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--smoke);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px 80px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+
+  .logo-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .cover-date {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .cover-main { padding: 80px 0 40px; }
+
+  .cover-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 68px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+
+  .cover-title span { color: var(--gold); font-style: italic; }
+
+  .cover-subtitle {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    margin-top: 16px;
+    letter-spacing: 1px;
+  }
+
+  .cover-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 32px 0;
+  }
+
+  .cover-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .cover-stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 8px;
+  }
+
+  .cover-stat-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--white);
+  }
+
+  .cover-stat-value.gold { color: var(--gold); }
+
+  .cover-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cover-bottom-text {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+  }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 70px 60px;
+    page-break-before: auto;
+  }
+
+  .section + .section { border-top: 1px solid rgba(0,0,0,0.06); }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .section-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── KPI CARDS ─── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .kpi-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+
+  .kpi-card.accent { background: var(--navy); }
+  .kpi-card.accent .kpi-label { color: rgba(255,255,255,0.4); }
+  .kpi-card.accent .kpi-value { color: var(--gold); }
+  .kpi-card.accent .kpi-sub { color: rgba(255,255,255,0.3); }
+
+  .kpi-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .kpi-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ─── TWO COLUMNS ─── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+  /* ─── PANEL ─── */
+  .panel {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 4px;
+    padding: 30px;
+  }
+
+  .panel-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+
+  /* ─── TABLE ─── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+  .data-table th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    font-weight: 400;
+  }
+
+  .data-table td {
+    padding: 12px 12px;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    color: var(--text);
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+
+  .data-table tr:hover td { background: var(--smoke); }
+
+  .data-table .total-row td {
+    font-weight: 500;
+    color: var(--navy);
+    border-top: 1px solid rgba(0,0,0,0.08);
+    background: var(--gold-pale);
+  }
+
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tag-green { color: var(--green); font-size: 12px; }
+  .tag-red { color: var(--red); font-size: 12px; }
+  .tag-orange { color: var(--orange); font-size: 12px; }
+
+  /* ─── MINI CHART BAR ─── */
+  .bar-track {
+    background: rgba(0,0,0,0.06);
+    border-radius: 2px;
+    height: 6px;
+    overflow: hidden;
+    width: 80px;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+
+  /* ─── DONUT CHART (CSS) ─── */
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .donut {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #0a1628 0deg 249deg,       /* COP 69.2% */
+      var(--gold) 249deg 360deg   /* FICs 30.8% */
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .donut-inner {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .donut-inner-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .donut-inner-lab { font-size: 9px; color: var(--muted); letter-spacing: 1px; }
+
+  .donut-usd {
+    background: conic-gradient(
+      var(--gold) 0deg 25deg,        /* activo 6.6% */
+      #e0d9cc 25deg 110deg,           /* bullet 23.5% */
+      var(--navy) 110deg 360deg       /* otras */
+    );
+  }
+
+  .legend-list { list-style: none; }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── CASH FLOW BARS ─── */
+  .cf-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 6px;
+    align-items: end;
+    height: 100px;
+    margin-bottom: 8px;
+  }
+
+  .cf-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .cf-bar {
+    width: 100%;
+    border-radius: 2px 2px 0 0;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    position: relative;
+  }
+
+  .cf-bar.high { background: linear-gradient(180deg, #e4c87a, #b8922a); }
+
+  .cf-label {
+    font-size: 9px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 5px;
+    letter-spacing: 0.5px;
+  }
+
+  .cf-months {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 6px;
+    text-align: center;
+  }
+
+  /* ─── ALERT CARDS ─── */
+  .alert-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .alert-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 4px;
+    padding: 18px 20px;
+    border-left-width: 4px;
+  }
+
+  .alert-card.risk-high { border-left-color: var(--red); }
+  .alert-card.risk-mid { border-left-color: var(--orange); }
+  .alert-card.risk-low { border-left-color: var(--green); }
+
+  .alert-badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .alert-badge.high { background: #fdecea; color: var(--red); }
+  .alert-badge.mid { background: #fef5ec; color: var(--orange); }
+  .alert-badge.low { background: #eafaf1; color: var(--green); }
+
+  .alert-title { font-weight: 500; font-size: 13px; color: var(--navy); margin-bottom: 4px; }
+  .alert-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .alert-action { font-size: 11px; color: var(--gold); margin-top: 6px; font-style: italic; }
+
+  /* ─── STRENGTH BULLETS ─── */
+  .strength-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .strength-item {
+    display: flex;
+    gap: 14px;
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 4px;
+    padding: 16px 18px;
+  }
+
+  .strength-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .strength-title { font-size: 13px; font-weight: 500; color: var(--navy); margin-bottom: 3px; }
+  .strength-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ─── FOOTER ─── */
+  .report-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.25);
+    text-align: center;
+    padding: 30px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .report-footer strong { color: var(--gold); }
+
+  /* ─── PAGE BREAKS ─── */
+  @media print {
+    .cover { page-break-after: always; }
+    .print-break { page-break-before: always; }
+  }
+
+  /* ─── DIVIDER LINE ─── */
+  .gold-rule {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 30px 0;
+  }
+
+  .highlight-box {
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px;
+    border-radius: 0 4px 4px 0;
+    font-size: 12px;
+    color: var(--navy);
+    margin: 16px 0;
+  }
+
+  .two-kpi { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .inline-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .tag-bullet { background: #fef5ec; color: var(--orange); }
+  .tag-mensual { background: #eafaf1; color: var(--green); }
+  .tag-trimestral { background: #e8f4fd; color: #2980b9; }
+  .tag-capitalizable { background: #f0e6fb; color: #8e44ad; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ COVER ═══ -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="logo-mark">Reditus Group · Wealth Management</div>
+    <div class="cover-date">Marzo 2026</div>
+  </div>
+
+  <div class="cover-main">
+    <div class="cover-label">Informe de Portafolio · Confidencial</div>
+    <div class="cover-title">
+      Andrés<br><span>Mosquera</span>
+    </div>
+    <div class="cover-subtitle">Resumen Ejecutivo Consolidado · Inversiones en Pesos y Dólares</div>
+    <div class="cover-divider"></div>
+
+    <div class="cover-stats">
+      <div>
+        <div class="cover-stat-label">Capital Total COP</div>
+        <div class="cover-stat-value gold">$2,926M</div>
+      </div>
+      <div>
+        <div class="cover-stat-label">Capital Total USD</div>
+        <div class="cover-stat-value gold">$1,083,354</div>
+      </div>
+      <div>
+        <div class="cover-stat-label">CF Mensual COP</div>
+        <div class="cover-stat-value">$18.6M</div>
+      </div>
+      <div>
+        <div class="cover-stat-label">Inversiones Activas</div>
+        <div class="cover-stat-value">17</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-bottom-label" style="color:rgba(255,255,255,0.25);font-size:11px;letter-spacing:1px;">
+      Próxima revisión sugerida · Junio 2026
+    </div>
+    <div class="cover-bottom-text">Documento Privado y Confidencial</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ 1. VISIÓN GENERAL ═══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">01</div>
+    <div class="section-title">Visión General del Portafolio</div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card accent">
+      <div class="kpi-label">Capital Total COP</div>
+      <div class="kpi-value">$2,926M</div>
+      <div class="kpi-sub">8 posiciones · Tasa pond. 11.85%</div>
+    </div>
+    <div class="kpi-card accent">
+      <div class="kpi-label">Capital Total USD</div>
+      <div class="kpi-value">$1,083,354</div>
+      <div class="kpi-sub">9 posiciones · Tasa pond. 6.60%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Flujo de Caja Anual COP</div>
+      <div class="kpi-value">$223.3M</div>
+      <div class="kpi-sub">~$18.6M mensuales garantizados</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Flujo de Caja Anual USD</div>
+      <div class="kpi-value">$52,497</div>
+      <div class="kpi-sub">Mensual + trimestral activos</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Utilidades FICs Acumuladas</div>
+      <div class="kpi-value">$137M</div>
+      <div class="kpi-sub">Fondos capitalizables a Mar 2026</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Inversiones</div>
+      <div class="kpi-value">17</div>
+      <div class="kpi-sub">COP + USD · 2 monedas · 2 países</div>
+    </div>
+  </div>
+
+  <!-- Distribución -->
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-title">Distribución Portafolio COP</div>
+      <div class="donut-wrap">
+        <div class="donut" style="background: conic-gradient(var(--navy) 0deg 249deg, var(--gold) 249deg 360deg);">
+          <div class="donut-inner">
+            <div class="donut-inner-val">100%</div>
+            <div class="donut-inner-lab">COP</div>
+          </div>
+        </div>
+        <ul class="legend-list">
+          <li class="legend-item">
+            <div class="legend-dot" style="background:var(--navy)"></div>
+            <div><strong>69.2%</strong> Renta Fija<br><span style="font-size:11px;color:var(--muted)">$2,026M COP — Cima, Home, Solux</span></div>
+          </li>
+          <li class="legend-item">
+            <div class="legend-dot" style="background:var(--gold)"></div>
+            <div><strong>30.8%</strong> FICs Capitalizables<br><span style="font-size:11px;color:var(--muted)">$900M COP — Fondos Progresión</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Distribución Portafolio USD</div>
+      <div class="donut-wrap">
+        <div class="donut" style="background: conic-gradient(var(--green) 0deg 271deg, var(--orange) 271deg 360deg);">
+          <div class="donut-inner">
+            <div class="donut-inner-val">$1.08M</div>
+            <div class="donut-inner-lab">USD</div>
+          </div>
+        </div>
+        <ul class="legend-list">
+          <li class="legend-item">
+            <div class="legend-dot" style="background:var(--green)"></div>
+            <div><strong>76.5%</strong> Con Cash Flow Activo<br><span style="font-size:11px;color:var(--muted)">$828K — Props, ETP3, Kappital</span></div>
+          </li>
+          <li class="legend-item">
+            <div class="legend-dot" style="background:var(--orange)"></div>
+            <div><strong>23.5%</strong> Inversiones Bullet<br><span style="font-size:11px;color:var(--muted)">$254K — Props 1031 + Hennis</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════ 2. INVERSIONES COP ═══ -->
+<div class="section print-break">
+  <div class="section-header">
+    <div class="section-number">02</div>
+    <div class="section-title">Inversiones en Pesos Colombianos</div>
+  </div>
+
+  <!-- 2A: Renta Fija -->
+  <div class="panel-title" style="margin-bottom:16px;">2A · RENTA FIJA — Flujo de Caja Mensual</div>
+
+  <div class="panel" style="margin-bottom:24px;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th class="num">Capital COP</th>
+          <th class="num">Tasa Anual</th>
+          <th class="num">Interés Mensual</th>
+          <th class="num">Interés Anual 2025</th>
+          <th class="num">Peso en RF</th>
+          <th style="text-align:center">Participación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cima Soluciones Financieras</strong></td>
+          <td class="num">$500,427,089</td>
+          <td class="num">12.0%</td>
+          <td class="num">$4,653,972</td>
+          <td class="num">$55,847,663</td>
+          <td class="num">24.7%</td>
+          <td>
+            <div class="bar-track"><div class="bar-fill" style="width:38%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Home Capital</strong></td>
+          <td class="num">$1,019,998,300</td>
+          <td class="num">12.0%</td>
+          <td class="num">$9,485,984</td>
+          <td class="num">$113,831,810</td>
+          <td class="num">50.3%</td>
+          <td>
+            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Solux</strong></td>
+          <td class="num">$505,764,988</td>
+          <td class="num">11.4%</td>
+          <td class="num">$4,468,433</td>
+          <td class="num">$53,621,196</td>
+          <td class="num">25.0%</td>
+          <td>
+            <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+          </td>
+        </tr>
+        <tr class="total-row">
+          <td><strong>TOTAL RENTA FIJA COP</strong></td>
+          <td class="num"><strong>$2,026,190,377</strong></td>
+          <td class="num"><strong>11.85%</strong></td>
+          <td class="num"><strong>$18,608,389</strong></td>
+          <td class="num"><strong>$223,300,669</strong></td>
+          <td class="num"><strong>100%</strong></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight-box">
+    💡 <strong>Flujo garantizado:</strong> Los tres activos de renta fija generan $18.6M COP mensuales con tasas entre 11.4% y 12.0% anual — por encima de la inflación estimada (~6.5%), produciendo un <strong>rendimiento real de ~5% anual</strong>.
+  </div>
+
+  <!-- 2B: FICs -->
+  <div class="panel-title" style="margin:28px 0 16px;">2B · FICs CAPITALIZABLES — Fondos Progresión</div>
+
+  <div class="panel">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Fondo</th>
+          <th class="num">Capital COP</th>
+          <th class="num">Tasa Anual</th>
+          <th style="text-align:center">Tipo</th>
+          <th class="num">Utilidad Acum. (Mar 2026)</th>
+          <th class="num">% del Portafolio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>FIC RENTAR II</strong></td>
+          <td class="num">$225,000,000</td>
+          <td class="num">18.12%</td>
+          <td style="text-align:center"><span class="inline-tag tag-capitalizable">Capitalizable</span></td>
+          <td class="num">$14,608,999</td>
+          <td class="num">7.69%</td>
+        </tr>
+        <tr>
+          <td><strong>FIC ACCIONES</strong></td>
+          <td class="num">$225,141,725</td>
+          <td class="num">66.79%</td>
+          <td style="text-align:center"><span class="inline-tag tag-capitalizable">Capitalizable</span></td>
+          <td class="num">$59,775,051</td>
+          <td class="num">7.69%</td>
+        </tr>
+        <tr>
+          <td><strong>FIC GLOBAL VISTA</strong></td>
+          <td class="num">$270,251,714<sup>*</sup></td>
+          <td class="num">5.72%</td>
+          <td style="text-align:center"><span class="inline-tag tag-capitalizable">Capitalizable</span></td>
+          <td class="num">$45,109,989</td>
+          <td class="num">0.003%</td>
+        </tr>
+        <tr>
+          <td><strong>FIC RENTA MÁS</strong></td>
+          <td class="num">$450,000,000</td>
+          <td class="num">7.23%</td>
+          <td style="text-align:center"><span class="inline-tag tag-capitalizable">Capitalizable</span></td>
+          <td class="num">$17,497,155</td>
+          <td class="num">15.38%</td>
+        </tr>
+        <tr class="total-row">
+          <td><strong>TOTAL FICs</strong></td>
+          <td class="num"><strong>$900,216,765</strong></td>
+          <td class="num">—</td>
+          <td></td>
+          <td class="num"><strong>$136,991,194</strong></td>
+          <td class="num"><strong>30.77%</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="font-size:11px;color:var(--muted);margin-top:10px;">
+      * FIC Global Vista: verificar capital real con extracto de Progresión — posible inconsistencia en datos.
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:16px;">
+    ⚠️ <strong>Nota operativa:</strong> Los FICs no generan liquidez mensual — toda utilidad se capitaliza. Analizar siempre por separado para efectos de cash flow y rentabilidad. <strong>Retorno total acumulado: $137M COP (15.2% sobre capital FICs)</strong>.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════ 3. INVERSIONES USD ═══ -->
+<div class="section print-break">
+  <div class="section-header">
+    <div class="section-number">03</div>
+    <div class="section-title">Inversiones en Dólares (USD)</div>
+  </div>
+
+  <div class="panel" style="margin-bottom:24px;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Inversión</th>
+          <th class="num">Capital (USD)</th>
+          <th class="num">Tasa Anual</th>
+          <th style="text-align:center">Tipo Pago</th>
+          <th class="num">CF Mensual</th>
+          <th class="num">CF Anual 2025</th>
+          <th style="text-align:center">Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Propiedad 1011</strong><br><span style="font-size:11px;color:var(--muted)">1176 NW 48th St · desde Abr 2022</span></td>
+          <td class="num">$150,000</td>
+          <td class="num">7.0%</td>
+          <td style="text-align:center"><span class="inline-tag tag-mensual">Mensual</span></td>
+          <td class="num">$875</td>
+          <td class="num">$10,500</td>
+          <td style="text-align:center" class="tag-green">✅ Activo</td>
+        </tr>
+        <tr>
+          <td><strong>Propiedad 1022</strong><br><span style="font-size:11px;color:var(--muted)">2703 Adams St · desde Ene 2023</span></td>
+          <td class="num">$150,000</td>
+          <td class="num">7.0%</td>
+          <td style="text-align:center"><span class="inline-tag tag-mensual">Mensual</span></td>
+          <td class="num">$875</td>
+          <td class="num">$10,500</td>
+          <td style="text-align:center" class="tag-green">✅ Activo</td>
+        </tr>
+        <tr>
+          <td><strong>Propiedad 1040</strong><br><span style="font-size:11px;color:var(--muted)">1500 NW 69 Ter · desde Ene 2024</span></td>
+          <td class="num">$130,000</td>
+          <td class="num">7.0%</td>
+          <td style="text-align:center"><span class="inline-tag tag-mensual">Mensual</span></td>
+          <td class="num">$758</td>
+          <td class="num">$9,100</td>
+          <td style="text-align:center" class="tag-green">✅ Activo</td>
+        </tr>
+        <tr>
+          <td><strong>Propiedad 1046</strong><br><span style="font-size:11px;color:var(--muted)">Reclasificada 2024</span></td>
+          <td class="num">$65,000</td>
+          <td class="num">7.0%</td>
+          <td style="text-align:center"><span class="inline-tag tag-mensual">Mensual</span></td>
+          <td class="num">$379</td>
+          <td class="num">$4,083</td>
+          <td style="text-align:center" class="tag-green">✅ Activo</td>
+        </tr>
+        <tr>
+          <td><strong>Propiedad 1031</strong><br><span style="font-size:11px;color:var(--muted)">2315 SW 59th Ave · Coral Gables</span></td>
+          <td class="num">$104,988</td>
+          <td class="num">15% proy.</td>
+          <td style="text-align:center"><span class="inline-tag tag-bullet">Bullet</span></td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td style="text-align:center" class="tag-orange">⏳ Bullet</td>
+        </tr>
+        <tr>
+          <td><strong>705 Hennis</strong><br><span style="font-size:11px;color:var(--muted)">desde Ene 2024</span></td>
+          <td class="num">$150,000</td>
+          <td class="num">10.0%</td>
+          <td style="text-align:center"><span class="inline-tag tag-bullet">Bullet</span></td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td style="text-align:center" class="tag-orange">⏳ Bullet</td>
+        </tr>
+        <tr>
+          <td><strong>ETP 3 (US Housing)</strong><br><span style="font-size:11px;color:var(--muted)">desde Abr 2021 · upside a la salida</span></td>
+          <td class="num">$300,000</td>
+          <td class="num">6.0%</td>
+          <td style="text-align:center"><span class="inline-tag tag-trimestral">Trimestral</span></td>
+          <td class="num">$1,495</td>
+          <td class="num">$17,940</td>
+          <td style="text-align:center" class="tag-green">✅ Activo</td>
+        </tr>
+        <tr>
+          <td><strong>Kappital</strong></td>
+          <td class="num">$25,000</td>
+          <td class="num">6.0%</td>
+          <td style="text-align:center"><span class="inline-tag tag-mensual">Variable</span></td>
+          <td class="num">$31</td>
+          <td class="num">$374</td>
+          <td style="text-align:center" class="tag-green">✅ Activo</td>
+        </tr>
+        <tr>
+          <td><strong>Cash Stonex</strong></td>
+          <td class="num">$8,366</td>
+          <td class="num">—</td>
+          <td style="text-align:center">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td style="text-align:center" style="color:#2980b9;">💰 Liquidez</td>
+        </tr>
+        <tr class="total-row">
+          <td><strong>TOTAL USD</strong></td>
+          <td class="num"><strong>$1,083,354</strong></td>
+          <td class="num"><strong>6.60%</strong></td>
+          <td></td>
+          <td class="num"><strong>$4,413</strong></td>
+          <td class="num"><strong>$52,497</strong></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight-box">
+    🏡 <strong>Notas clave:</strong> ETP 3 tiene upside adicional a la salida del activo. Prop 1031 y 705 Hennis son inversiones bullet — capital más utilidad se recupera en la venta. <strong>$254,988 USD</strong> (~23.5% del portafolio) está en bullet sin generar flujo corriente.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════ 4. FLUJO DE CAJA ═══ -->
+<div class="section print-break">
+  <div class="section-header">
+    <div class="section-number">04</div>
+    <div class="section-title">Flujo de Caja 2025</div>
+  </div>
+
+  <div class="two-col">
+    <!-- COP -->
+    <div class="panel">
+      <div class="panel-title">Flujo Mensual COP — 2025</div>
+      <div class="cf-grid">
+        <!-- COP: $18.6M cada mes, constante -->
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:90px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:90px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:90px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:90px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:90px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:90px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:90px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:90px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:90px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:90px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:90px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:90px"></div></div>
+      </div>
+      <div class="cf-months" style="font-size:9px;color:var(--muted);text-align:center">
+        <div>E</div><div>F</div><div>M</div><div>A</div><div>M</div><div>J</div>
+        <div>J</div><div>A</div><div>S</div><div>O</div><div>N</div><div>D</div>
+      </div>
+      <div style="margin-top:14px;font-size:12px;color:var(--muted);">
+        Flujo <strong style="color:var(--navy)">$18,608,389 COP</strong> constante todos los meses.<br>
+        <strong style="color:var(--navy)">Total anual: $223,300,669 COP</strong>
+      </div>
+    </div>
+
+    <!-- USD -->
+    <div class="panel">
+      <div class="panel-title">Flujo Mensual USD — 2025</div>
+      <!-- Heights scaled: low=$2,770 → 37px · high=$7,746 → 100px -->
+      <div class="cf-grid">
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:36px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar high" style="height:94px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:36px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:36px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar high" style="height:96px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:37px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:37px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar high" style="height:96px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:37px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:37px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar high" style="height:100px"></div></div>
+        <div class="cf-bar-wrap"><div class="cf-bar" style="height:37px"></div></div>
+      </div>
+      <div class="cf-months" style="font-size:9px;color:var(--muted);text-align:center">
+        <div>E</div><div>F</div><div>M</div><div>A</div><div>M</div><div>J</div>
+        <div>J</div><div>A</div><div>S</div><div>O</div><div>N</div><div>D</div>
+      </div>
+      <div style="margin-top:14px;font-size:12px;color:var(--muted);">
+        Picos en Feb, May, Ago, Nov: pago trimestral ETP 3 (+$4,485).<br>
+        Rango: <strong style="color:var(--navy)">$2,771–$7,746 USD/mes</strong> · <strong style="color:var(--navy)">Total: $52,497 USD</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:20px;">
+    📊 <strong>Resumen flujos consolidados 2025:</strong> El portafolio genera un flujo predecible de $18.6M COP + entre $2,771 y $7,746 USD cada mes. El cash flow en COP es completamente estable y constante. El cash flow en USD varía por los pagos trimestrales del ETP 3, con picos en los meses de pago.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════ 5. FORTALEZAS ═══ -->
+<div class="section print-break">
+  <div class="section-header">
+    <div class="section-number">05</div>
+    <div class="section-title">Puntos Fuertes del Portafolio</div>
+  </div>
+
+  <div class="strength-grid">
+    <div class="strength-item">
+      <div class="strength-icon">💵</div>
+      <div>
+        <div class="strength-title">Cash Flow Mensual Garantizado</div>
+        <div class="strength-detail">~$18.6M COP/mes de renta fija + hasta $7.7K USD. Flujo predecible para cubrir gastos e inversiones sin tocar el capital.</div>
+      </div>
+    </div>
+    <div class="strength-item">
+      <div class="strength-icon">🌎</div>
+      <div>
+        <div class="strength-title">Diversificación Geográfica</div>
+        <div class="strength-detail">Inversiones en Colombia (COP) y EE.UU. (USD). Protección natural contra devaluación del peso colombiano.</div>
+      </div>
+    </div>
+    <div class="strength-item">
+      <div class="strength-icon">📈</div>
+      <div>
+        <div class="strength-title">Tasa Real Positiva en Pesos</div>
+        <div class="strength-detail">Tasa ponderada RF ~11.85% vs inflación ~6.5%. El capital crece en términos reales aproximadamente un 5% anual.</div>
+      </div>
+    </div>
+    <div class="strength-item">
+      <div class="strength-icon">🏠</div>
+      <div>
+        <div class="strength-title">Colateral en Activos Reales</div>
+        <div class="strength-detail">Propiedades en EE.UU. respaldan préstamos en USD. Colateral tangible que reduce el riesgo de pérdida total.</div>
+      </div>
+    </div>
+    <div class="strength-item">
+      <div class="strength-icon">🔄</div>
+      <div>
+        <div class="strength-title">FICs con Efecto Compuesto</div>
+        <div class="strength-detail">Utilidades capitalizables de $137M COP generan crecimiento patrimonial sin depender exclusivamente de la renta fija.</div>
+      </div>
+    </div>
+    <div class="strength-item">
+      <div class="strength-icon">🛡️</div>
+      <div>
+        <div class="strength-title">Escala Patrimonial Sólida</div>
+        <div class="strength-detail">Portafolio >$2,900M COP + $1.08M USD. Escala suficiente para diversificar y acceder a mejores condiciones de mercado.</div>
+      </div>
+    </div>
+    <div class="strength-item">
+      <div class="strength-icon">💰</div>
+      <div>
+        <div class="strength-title">Ingresos en Moneda Fuerte</div>
+        <div class="strength-detail">~$52K USD anuales en cash flow. Cobertura natural contra riesgo cambiario.</div>
+      </div>
+    </div>
+    <div class="strength-item">
+      <div class="strength-icon">⏱️</div>
+      <div>
+        <div class="strength-title">Cobertura por Liquidación +9 Años</div>
+        <div class="strength-detail">La renta fija cubre más de 109 meses de flujo si se liquidara el capital. Colchón de seguridad amplio ante contingencias.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════ 6. ALERTAS ═══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">06</div>
+    <div class="section-title">Alertas y Riesgos Identificados</div>
+  </div>
+
+  <div class="alert-list">
+    <div class="alert-card risk-high">
+      <div>
+        <span class="alert-badge high">🔴 Alto</span>
+      </div>
+      <div>
+        <div class="alert-title">Concentración Home Capital — 34.9% portafolio COP · 51% del CF</div>
+        <div class="alert-detail">Si incumple: el cash flow en COP cae un 51%, de $18.6M a $9.1M mensuales. Exposición crítica a una sola contraparte.</div>
+        <div class="alert-action">→ Acción: Reducir exposición a máximo 25% por contraparte. Evaluar diversificación hacia CDTs bancarios.</div>
+      </div>
+    </div>
+
+    <div class="alert-card risk-high">
+      <div>
+        <span class="alert-badge high">🔴 Alto</span>
+      </div>
+      <div>
+        <div class="alert-title">Riesgo Contraparte — Cima, Home y Solux no son banca AAA</div>
+        <div class="alert-detail">69.2% del portafolio COP está en financiamiento alternativo. Ausencia de garantías propias de la banca regulada.</div>
+        <div class="alert-action">→ Acción: Migrar parte a CDTs de banca AAA (menor tasa, mayor seguridad y respaldo institucional).</div>
+      </div>
+    </div>
+
+    <div class="alert-card risk-high">
+      <div>
+        <span class="alert-badge high">🔴 Alto</span>
+      </div>
+      <div>
+        <div class="alert-title">FIC Acciones — Alta Volatilidad Observada</div>
+        <div class="alert-detail">Se registró una caída significativa en utilidad en un período corto de tiempo. Tasa no garantizada y expuesta al mercado accionario.</div>
+        <div class="alert-action">→ Acción: Monitoreo semanal. Definir nivel de stop-loss. Revisar horizonte de inversión con el asesor.</div>
+      </div>
+    </div>
+
+    <div class="alert-card risk-mid">
+      <div>
+        <span class="alert-badge mid">🟡 Medio</span>
+      </div>
+      <div>
+        <div class="alert-title">~23.5% Capital USD en Inversiones Bullet — $254,988 USD sin CF</div>
+        <div class="alert-detail">No genera liquidez hasta la venta del activo. Capital atado sin cronograma de salida definido.</div>
+        <div class="alert-action">→ Acción: Evaluar horizonte de salida. Considerar este capital en la planificación de liquidez.</div>
+      </div>
+    </div>
+
+    <div class="alert-card risk-mid">
+      <div>
+        <span class="alert-badge mid">🟡 Medio</span>
+      </div>
+      <div>
+        <div class="alert-title">Sin Fondo de Contingencia / Emergencia Identificado</div>
+        <div class="alert-detail">Ante una emergencia, se depende del CF mensual o de la liquidación de capital. Sin reserva líquida separada.</div>
+        <div class="alert-action">→ Acción: Crear fondo de emergencia equivalente a 3–6 meses de gastos en cuenta líquida de fácil acceso.</div>
+      </div>
+    </div>
+
+    <div class="alert-card risk-mid">
+      <div>
+        <span class="alert-badge mid">🟡 Medio</span>
+      </div>
+      <div>
+        <div class="alert-title">FICs no Generan Liquidez Mensual — 30.8% del Portafolio COP</div>
+        <div class="alert-detail">$900M COP está en fondos capitalizables sin cash flow recurrente. Aceptable mientras la renta fija cubra necesidades operativas.</div>
+        <div class="alert-action">→ Acción: Monitorear condiciones de rescate. Verificar plazos de liquidación en caso de necesidad.</div>
+      </div>
+    </div>
+
+    <div class="alert-card risk-low">
+      <div>
+        <span class="alert-badge low">🟢 Bajo</span>
+      </div>
+      <div>
+        <div class="alert-title">Cash en Stonex Mínimo — $8,366 USD disponibles</div>
+        <div class="alert-detail">Poca liquidez inmediata en USD para cubrir emergencias o aprovechar oportunidades de inversión rápidas.</div>
+        <div class="alert-action">→ Acción: Mantener al menos $25K–50K como reserva en USD en Stonex.</div>
+      </div>
+    </div>
+
+    <div class="alert-card risk-low">
+      <div>
+        <span class="alert-badge low">🟢 Bajo</span>
+      </div>
+      <div>
+        <div class="alert-title">Riesgo de Tasa — Tasas Fijas en Contratos Vigentes</div>
+        <div class="alert-detail">Si las tasas de mercado suben, las tasas actuales podrían perder competitividad al momento de renovación.</div>
+        <div class="alert-action">→ Acción: Negociar cláusulas de ajuste en próximas renovaciones de contrato.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════ 7. RESUMEN FINAL ═══ -->
+<div class="section print-break" style="background:var(--navy); max-width:100%; padding:70px 120px;">
+  <div style="max-width:960px;margin:0 auto;">
+
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:40px;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:var(--gold);">07</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;color:white;">Resumen Ejecutivo Final</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px;">
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:24px;">
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:8px;">Capital Total COP</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);">$2,926M</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:24px;">
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:8px;">Capital Total USD</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);">$1,083,354</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:24px;">
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:8px;">CF Anual COP</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:white;">$223.3M</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:24px;">
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:8px;">CF Anual USD</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:white;">$52,497</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:24px;">
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:8px;">Utilidades FICs Acum.</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:white;">$137M COP</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:24px;">
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:8px;">Inversiones Totales</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:white;">17</div>
+      </div>
+    </div>
+
+    <!-- Conclusión -->
+    <div style="background:rgba(201,168,76,0.08);border-left:3px solid var(--gold);padding:24px 28px;border-radius:0 4px 4px 0;margin-bottom:32px;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold-light);margin-bottom:10px;">Valoración General del Portafolio</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.65);line-height:1.8;">
+        El portafolio de Andrés Mosquera refleja una estructura sólida y bien diversificada entre pesos y dólares, con un flujo de caja estable y recurrente, tasas reales positivas en COP, y exposición estratégica a activos reales en EE.UU. Las principales oportunidades de mejora están en la concentración de contraparte (Home Capital) y en la definición de un fondo de contingencia líquido. Los FICs aportan crecimiento patrimonial compuesto que complementa eficientemente la renta fija.
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:16px;color:rgba(255,255,255,0.4);">Reditus Group · Wealth Management</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:1px;">Próxima revisión: Junio 2026</div>
+    </div>
+  </div>
+</div>
+
+<div class="report-footer">
+  Preparado por <strong>Reditus Group LLC</strong> · Miami, Florida · Marzo 2026 · Documento Privado y Confidencial
+</div>
+
+</body>
+</html>
